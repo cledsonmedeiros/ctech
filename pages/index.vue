@@ -178,12 +178,21 @@
             class="flex flex-col bg-gray-50 p-8 rounded-2xl border border-gray-200 hover:border-blue-300 hover:shadow-lg transition-all duration-300"
           >
             <div class="flex items-center gap-4 mb-5">
-              <img :src="product.logo" width="56" height="56" alt="" class="rounded-xl" />
+              <img v-if="product.logo" :src="product.logo" width="56" height="56" alt="" class="rounded-xl" />
+              <span
+                v-else
+                aria-hidden="true"
+                class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-2xl font-bold text-white"
+              >{{ product.name.charAt(0).toUpperCase() }}</span>
               <h3 class="text-2xl font-bold text-gray-900">{{ product.name }}</h3>
+              <span
+                v-if="product.status === 'soon'"
+                class="ml-auto shrink-0 rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-amber-800"
+              >Em breve</span>
             </div>
             <p class="text-gray-600 leading-relaxed flex-1">{{ product.description }}</p>
             <a
-              v-if="product.external"
+              v-if="product.external && product.status !== 'soon'"
               :href="product.url"
               target="_blank"
               rel="noopener"
@@ -195,7 +204,7 @@
               </svg>
             </a>
             <NuxtLink
-              v-else
+              v-else-if="product.status !== 'soon'"
               :to="product.url"
               class="mt-6 inline-flex items-center gap-2 self-start px-5 py-3 rounded-xl bg-white text-blue-600 font-semibold border-2 border-blue-600 hover:bg-blue-50 transition-colors"
             >
@@ -348,7 +357,8 @@
             <h4 class="text-lg font-semibold mb-4">Produtos</h4>
             <ul class="space-y-2">
               <li v-for="product in products" :key="product.name">
-                <a v-if="product.external" :href="product.url" target="_blank" rel="noopener" class="text-gray-400 hover:text-white transition-colors">{{ product.name }}</a>
+                <span v-if="product.status === 'soon'" class="text-gray-500">{{ product.name }} <small>(em breve)</small></span>
+                <a v-else-if="product.external" :href="product.url" target="_blank" rel="noopener" class="text-gray-400 hover:text-white transition-colors">{{ product.name }}</a>
                 <NuxtLink v-else :to="product.url" class="text-gray-400 hover:text-white transition-colors">{{ product.name }}</NuxtLink>
               </li>
             </ul>
@@ -416,16 +426,18 @@ useHead({
             publisher: { '@id': `${site.url}/#organization` },
           },
           ...products
-            .filter((product) => product.external)
+            .filter((product) => product.external && product.status !== 'soon')
             .map((product) => ({
               '@type': 'WebApplication',
               name: product.name,
               url: product.url,
               description: product.description,
-              applicationCategory: 'FinanceApplication',
+              applicationCategory: product.category,
               operatingSystem: 'Any',
-              isAccessibleForFree: true,
-              offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' },
+              ...(product.free && {
+                isAccessibleForFree: true,
+                offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' },
+              }),
               publisher: { '@id': `${site.url}/#organization` },
             })),
         ],

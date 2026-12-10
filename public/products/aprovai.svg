@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512">
+  <title>aprovai-marca</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <path id="simbolo-fundo" d="M109 0 L403 0 C463.199 0 512 48.801 512 109 L512 403 C512 463.199 463.199 512 403 512 L109 512 C48.801 512 0 463.199 0 403 L0 109 C0 48.801 48.801 0 109 0 Z" fill="#0f172a"/>
+    <path id="simbolo-A" d="M119.5 426.7 L256 88.7 L392.5 426.7" fill="none" stroke="#ffffff" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="simbolo-visto" d="M163.8 310.6 L228.7 368.6 L361.8 232.1" fill="none" stroke="#22c55e" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

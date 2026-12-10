@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512">
+  <title>icone-app</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <path d="M115.2 0 L396.8 0 C460.423 0 512 51.577 512 115.2 L512 396.8 C512 460.423 460.423 512 396.8 512 L115.2 512 C51.577 512 0 460.423 0 396.8 L0 115.2 C0 51.577 51.577 0 115.2 0 Z" fill="#15803d"/>
+    <circle cx="256" cy="256" r="172.8" fill="#ffffff"/>
+    <polyline points="169.6,256 227.2,313.6 329.6,198.4" fill="none" stroke="#15803d" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="120" height="120" viewBox="0 0 120 120">
+  <title>StoneFlow</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <path id="simb-claro-a" d="M0 0 L120 0 L120 25 C70 25 50 73 0 73 Z" fill="#0f766e"/>
+    <path id="simb-claro-b" d="M0 95 C50 95 70 47 120 47 L120 120 L0 120 Z" fill="#0f766e"/>
+  </g>
+</svg>

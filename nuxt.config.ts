@@ -6,6 +6,8 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   css: ['./assets/css/main.css'],
   app: {
+    // Troca suave entre páginas (classes .page-* em assets/css/main.css).
+    pageTransition: { name: 'page', mode: 'out-in' },
     head: {
       htmlAttrs: { lang: 'pt-BR' },
       meta: [{ name: 'theme-color', content: '#2563eb' }],

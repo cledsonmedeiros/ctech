@@ -1,5 +1,5 @@
-import { navigationItems } from '../../config/navigation'
-import { site } from '../../config/site'
+import { navigationItems } from '~~/config/navigation'
+import { site } from '~~/config/site'
 
 // Só páginas públicas; as de teste do Mercado Pago e os redirecionamentos ficam de fora (noindex).
 const STATIC_PATHS = ['/', '/utils', '/replaycam/privacidade']
